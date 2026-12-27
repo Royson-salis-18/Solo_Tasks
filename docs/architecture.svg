@@ -1,0 +1,95 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540" role="img" aria-label="Solo Tasks Architecture Diagram">
+  <defs>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#05050a"/>
+      <stop offset="100%" stop-color="#0a121e"/>
+    </linearGradient>
+    <linearGradient id="panelGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#101828"/>
+      <stop offset="100%" stop-color="#0b1a24"/>
+    </linearGradient>
+    <linearGradient id="cyanGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#00fff0"/>
+      <stop offset="100%" stop-color="#4a90e2"/>
+    </linearGradient>
+    <marker id="arrowCyan" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#00fff0"/>
+    </marker>
+    <marker id="arrowBlue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#7ed6fc"/>
+    </marker>
+  </defs>
+
+  <!-- Background -->
+  <rect width="960" height="540" fill="url(#bgGrad)" rx="14"/>
+  <!-- Subtle Grid -->
+  <g stroke="#4a90e2" stroke-opacity="0.08" stroke-width="1">
+    <path d="M0 60 H960 M0 120 H960 M0 180 H960 M0 240 H960 M0 300 H960 M0 360 H960 M0 420 H960 M0 480 H960"/>
+    <path d="M80 0 V540 M160 0 V540 M240 0 V540 M320 0 V540 M400 0 V540 M480 0 V540 M560 0 V540 M640 0 V540 M720 0 V540 M800 0 V540 M880 0 V540"/>
+  </g>
+
+  <!-- Title -->
+  <text x="480" y="42" text-anchor="middle" fill="#ffffff" font-family="ui-sans-serif, system-ui, -apple-system, sans-serif" font-size="22" font-weight="700" letter-spacing="2">SOLO TASKS — SYSTEM ARCHITECTURE</text>
+  <rect x="330" y="54" width="300" height="2" fill="url(#cyanGrad)" rx="1"/>
+
+  <!-- Browser / Frontend Column -->
+  <rect x="40" y="84" width="390" height="416" rx="12" fill="url(#panelGrad)" stroke="#00fff0" stroke-width="1.5"/>
+  <text x="64" y="114" fill="#00fff0" font-family="ui-sans-serif, system-ui, sans-serif" font-size="14" font-weight="700" letter-spacing="1.2">BROWSER CLIENT (FRONTEND)</text>
+
+  <!-- templates/index.html -->
+  <rect x="64" y="132" width="342" height="82" rx="8" fill="#131e33" stroke="#4a90e2" stroke-width="1.2"/>
+  <text x="80" y="156" fill="#7ed6fc" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13" font-weight="700">templates/index.html</text>
+  <text x="80" y="177" fill="#b0c4de" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12">• Quest input (#todo-input), Add button, Filters</text>
+  <text x="80" y="196" fill="#b0c4de" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12">• Stats panel (Tasks, Completed, Power) &amp; Level bar</text>
+
+  <!-- static/script.js -->
+  <rect x="64" y="232" width="342" height="140" rx="8" fill="#131e33" stroke="#4a90e2" stroke-width="1.2"/>
+  <text x="80" y="256" fill="#7ed6fc" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13" font-weight="700">static/script.js</text>
+  <text x="80" y="278" fill="#b0c4de" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12">• Fetch API CRUD (load, add, toggle, delete)</text>
+  <text x="80" y="298" fill="#b0c4de" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12">• Client filter: ALL / ACTIVE / COMPLETED</text>
+  <text x="80" y="318" fill="#b0c4de" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12">• Gamification: Level = floor(done / 5) + 1</text>
+  <text x="80" y="338" fill="#b0c4de" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12">• Power Rank: E → D → C → B → A → S</text>
+  <text x="80" y="358" fill="#b0c4de" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12">• Interactive #bg-grid neon trail &amp; neighbor glow</text>
+
+  <!-- static/styles.css -->
+  <rect x="64" y="390" width="342" height="86" rx="8" fill="#131e33" stroke="#4a90e2" stroke-width="1.2"/>
+  <text x="80" y="414" fill="#7ed6fc" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13" font-weight="700">static/styles.css</text>
+  <text x="80" y="435" fill="#b0c4de" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12">• Cyberpunk neon theme, Orbitron &amp; Rajdhani fonts</text>
+  <text x="80" y="454" fill="#b0c4de" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12">• Responsive layout &amp; #bg-grid keyframe animations</text>
+
+  <!-- Backend Column -->
+  <rect x="530" y="84" width="390" height="416" rx="12" fill="url(#panelGrad)" stroke="#00fff0" stroke-width="1.5"/>
+  <text x="554" y="114" fill="#00fff0" font-family="ui-sans-serif, system-ui, sans-serif" font-size="14" font-weight="700" letter-spacing="1.2">FLASK SERVER (BACKEND)</text>
+
+  <!-- app.py -->
+  <rect x="554" y="132" width="342" height="218" rx="8" fill="#131e33" stroke="#4a90e2" stroke-width="1.2"/>
+  <text x="570" y="156" fill="#7ed6fc" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13" font-weight="700">app.py (Flask + Flask-CORS)</text>
+  <text x="570" y="182" fill="#00fff0" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12">GET  /</text>
+  <text x="685" y="182" fill="#b0c4de" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12">Render index.html</text>
+  <text x="570" y="208" fill="#00fff0" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12">GET  /tasks</text>
+  <text x="685" y="208" fill="#b0c4de" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12">Return all tasks JSON</text>
+  <text x="570" y="234" fill="#00fff0" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12">POST /add</text>
+  <text x="685" y="234" fill="#b0c4de" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12">Create task {id, text, completed}</text>
+  <text x="570" y="260" fill="#00fff0" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12">PUT  /tasks/&lt;id&gt;</text>
+  <text x="685" y="260" fill="#b0c4de" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12">Update completed status</text>
+  <text x="570" y="286" fill="#00fff0" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12">DEL  /tasks/&lt;id&gt;</text>
+  <text x="685" y="286" fill="#b0c4de" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12">Remove task by ID</text>
+  <text x="570" y="322" fill="#8fa8c8" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11">Port 5000 (dev) • Gunicorn WSGI ready (requirements.txt)</text>
+
+  <!-- In-Memory Store -->
+  <rect x="554" y="378" width="342" height="98" rx="8" fill="#131e33" stroke="#7ed6fc" stroke-width="1.2"/>
+  <text x="570" y="404" fill="#7ed6fc" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13" font-weight="700">In-Memory Store (tasks = [])</text>
+  <text x="570" y="427" fill="#b0c4de" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12">• List of dicts: { id, text, completed }</text>
+  <text x="570" y="447" fill="#b0c4de" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12">• Note: data.json holds sample fixture data only</text>
+  <text x="570" y="464" fill="#8fa8c8" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11">(resets when server restarts)</text>
+
+  <!-- Arrows between Frontend and Backend -->
+  <line x1="406" y1="173" x2="550" y2="173" stroke="#00fff0" stroke-width="1.8" marker-end="url(#arrowCyan)" marker-start="url(#arrowCyan)"/>
+  <text x="480" y="164" text-anchor="middle" fill="#00fff0" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11">HTML / Assets</text>
+
+  <line x1="406" y1="278" x2="550" y2="278" stroke="#7ed6fc" stroke-width="1.8" marker-end="url(#arrowBlue)" marker-start="url(#arrowBlue)"/>
+  <text x="480" y="268" text-anchor="middle" fill="#7ed6fc" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11">JSON / REST</text>
+
+  <!-- Arrow from app.py to tasks = [] -->
+  <line x1="725" y1="350" x2="725" y2="374" stroke="#7ed6fc" stroke-width="1.8" marker-end="url(#arrowBlue)" marker-start="url(#arrowBlue)"/>
+</svg>
